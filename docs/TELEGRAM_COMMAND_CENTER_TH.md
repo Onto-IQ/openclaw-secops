@@ -6,6 +6,45 @@
 
 ---
 
+## แต่ละ Topic มี Agent คนละตัว — แล้วมันจะคุยกันยังไง?
+
+**สิ่งที่ Forum ทำ:** แยก **ทางเข้า Telegram** เท่านั้น — ข้อความใน thread ไหน ระบบจะส่งเข้า **session ของ agent ตัวนั้น** ไม่ได้ทำให้ agent หลายตัว “อยู่ห้องเดียวกัน” หรือเห็นข้อความห้องอื่นโดยอัตโนมัติ
+
+ดังนั้น **ไม่มีการสนทนาระหว่าง agent ผ่าน Telegram โดยตรง** เหมือนคนแชทกลุ่มเดียวกัน แต่มี **หลายช่องทางประสานงาน** ดังนี้:
+
+| ช่องทาง | ใครเป็นคนประสาน | อธิบายสั้นๆ |
+|--------|------------------|-------------|
+| **1. Vault ร่วม (Onto-IQ)** | ไม่ต้องมีใครพิมพ์ต่อ | ตัวอย่าง: `iq-scout` เขียน `iq-scout-trend-2026-03-29.md` ลง `vault/` → `iq-editor` อ่านไฟล์เดียวกันผ่าน symlink `vault` — เป็น “กระดานถาวร” มากกว่าแชท |
+| **2. คุณ (บอส) สลับห้อง** | มนุษย์ | คุยใน **IQ-Radar** ให้ Scout สรุป → ไปพิมพ์ใน **Content-Studio** ว่า “ใช้รายงานล่าสุดจาก Radar ทำ 3 แนวทาง” — ชัดที่สุดสำหรับ approval |
+| **3. Agent-to-agent (OpenClaw)** | ตัว model + เครื่องมือ | ใน session ของ agent หนึ่ง (เช่น `iq-editor`) ถ้าเปิด `tools.agentToAgent` และ model เลือกใช้เครื่องมือส่งข้อความไป agent อื่นได้ — **ไม่เกิดจาก Telegram** แต่เกิดจาก gateway |
+| **4. คำสั่งเดียวในห้องเดียว** | มนุษย์ | ใช้ห้อง **Content-Studio** เป็นศูนย์กลาง: สั่ง Editor ให้ “ไปดึง/สรุปจาก Scout หรือ Analyst ผ่าน A2A หรือจาก vault” โดยไม่ต้องเปิดหลายห้องพร้อมกัน |
+
+แนวคิดง่ายๆ: **Topic = หน้าที่ของห้อง + ใครตอบใน Telegram** — **การทำงานเป็นทีม = Vault + คำสั่งของคุณ + (ทางเลือก) A2A ใน OpenClaw**
+
+```mermaid
+flowchart TB
+  subgraph tg [Telegram Forum]
+    R[IQ-Radar]
+    S[Content-Studio]
+    M[Money-Hub]
+    T[TikTok-Lab]
+  end
+  Scout[iq-scout session]
+  Editor[iq-editor session]
+  X[iq-x session]
+  Social[iq-social session]
+  Vault[(Obsidian vault)]
+  R --> Scout
+  S --> Editor
+  M --> X
+  T --> Social
+  Scout -->|"เขียนไฟล์"| Vault
+  Editor -->|"อ่านไฟล์"| Vault
+  Editor -.->|"agentToAgent ถ้า model เรียก"| Scout
+```
+
+---
+
 ## แนวทางที่แนะนำ (บอทเดียวในกลุ่ม Forum)
 
 1. ใช้บอท **`channels.telegram.accounts.main`** (บอทหลัก) เป็น bot เดียวในกลุ่ม Command Center  
