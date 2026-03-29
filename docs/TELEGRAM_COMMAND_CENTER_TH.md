@@ -126,10 +126,13 @@ flowchart TB
 
 | ห้อง (ชื่อใน Telegram) | thread id | agentId     |
 |------------------------|-----------|-------------|
-| IQ-Radar               | (ใส่เลข)  | `iq-scout`  |
-| Content-Studio       | (ใส่เลข)  | `iq-editor` |
-| Money-Hub              | (ใส่เลข)  | `iq-x`      |
-| TikTok-Lab             | (ใส่เลข)  | `iq-social` |
+| General                | 1         | `main`      |
+| IQ-Radar               | 3         | `iq-scout`  |
+| Content-Studio         | 5         | `iq-editor` |
+| Money-Hub              | 7         | `iq-x`      |
+| IQ Studio              | 9         | `iq-social` |
+
+กลุ่ม **Onto-IQ Command Center** ใช้ chat id **`-1003827417275`** (ตั้งค่าแล้วใน `openclaw.json`)
 
 ---
 

@@ -1,13 +1,14 @@
 {
   "groups": {
-    "-100REPLACE_WITH_FORUM_GROUP_CHAT_ID": {
+    "-1003827417275": {
       "groupPolicy": "open",
       "requireMention": false,
       "topics": {
-        "REPLACE_THREAD_ID_IQ_RADAR": { "agentId": "iq-scout" },
-        "REPLACE_THREAD_ID_CONTENT_STUDIO": { "agentId": "iq-editor" },
-        "REPLACE_THREAD_ID_MONEY_HUB": { "agentId": "iq-x" },
-        "REPLACE_THREAD_ID_TIKTOK_LAB": { "agentId": "iq-social" }
+        "1": { "agentId": "main" },
+        "3": { "agentId": "iq-scout" },
+        "5": { "agentId": "iq-editor" },
+        "7": { "agentId": "iq-x" },
+        "9": { "agentId": "iq-social" }
       }
     }
   }
