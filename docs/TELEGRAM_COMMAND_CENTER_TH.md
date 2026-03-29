@@ -110,6 +110,26 @@ openclaw channels status --probe
 
 ---
 
+## แก้ `gateway token mismatch` (CLI โหลด gateway ไม่ได้)
+
+ให้ค่า **`OPENCLAW_GATEWAY_TOKEN`** ตรงกันทั้งสามที่:
+
+1. `gateway.auth.token` ใน `~/.openclaw/openclaw.json`  
+2. `~/.openclaw/.env` (บรรทัด `OPENCLAW_GATEWAY_TOKEN=...`)  
+3. `Environment=OPENCLAW_GATEWAY_TOKEN=...` ใน `~/.config/systemd/user/openclaw-gateway.service` (ถ้าใช้ systemd user)
+
+จากนั้น:
+
+```bash
+systemctl --user daemon-reload
+systemctl --user restart openclaw-gateway.service
+openclaw channels status --probe
+```
+
+หรือรัน `openclaw gateway install --force` แล้วตรวจว่า `.env` ยังตรงกับ `openclaw.json` อยู่
+
+---
+
 ## Obsidian workflow (สั้นๆ)
 
 - Editor อ่านแนวทางใน vault ผ่าน symlink `vault` → ใช้โฟลเดอร์ที่ตกลง เช่น `vault/Strategy`  
