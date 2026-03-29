@@ -2,6 +2,8 @@
 
 เอกสารนี้สอนตั้ง **กลุ่ม Forum ห้องเดียว + บอทหลัก (main)** ให้แต่ละห้องไปที่ agent ต่างกัน ตามแผน IQ-Radar / Content-Studio / Money-Hub / TikTok-Lab
 
+**กู้คืน / แก้ routing ผิด:** ใช้เช็กลิสต์ [`TELEGRAM_FORUM_RECOVERY_TH.md`](TELEGRAM_FORUM_RECOVERY_TH.md) (ปัญหา “topic แล้วยัง main ตอบ”, gateway, thread id)
+
 อ้างอิงเอกสาร OpenClaw: [Telegram channel — Forum topics](https://docs.openclaw.ai/channels/telegram) (per-topic `agentId`)
 
 ---
@@ -139,6 +141,8 @@ flowchart TB
 ## ใส่ใน `openclaw.json`
 
 นำค่าไปใส่ใต้ **`channels.telegram`** คีย์ **`groups`** (ระดับเดียวกับ `accounts`):
+
+> **สำคัญ — หลาย Telegram account:** ถ้าใน `channels.telegram.accounts` มีมากกว่า 1 บัญชี (เช่น `main` + `finance` + `iq-x`) OpenClaw **จะไม่ดึง** `channels.telegram.groups` มาใช้กับบอท `main` โดยอัตโนมัติ คุณต้อง **คัดลอกบล็อก `groups` เดียวกัน** ไปใส่ใน **`channels.telegram.accounts.main.groups`** ด้วย ไม่งั้น topic → `agentId` จะไม่ทำงาน (จะตอบเป็น `main` ตาม binding) — รายละเอียดกู้คืน: [`TELEGRAM_FORUM_RECOVERY_TH.md`](TELEGRAM_FORUM_RECOVERY_TH.md)
 
 ```json
 "groups": {
