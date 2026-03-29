@@ -29,9 +29,9 @@ done
 
 echo ""
 
-# 3. Check Obsidian Agent Memory folders
-OBSIDIAN_BASE="/root/.openclaw/obsidian/Onto-IQ/05 Journal/Agent Memory"
-for agent in main Knowledge-Architect Finance X-Affiliate; do
+# 3. Check Obsidian Agent Memory folders (under Multi-Agent)
+OBSIDIAN_BASE="/root/.openclaw/obsidian/Onto-IQ/03 Spaces/Multi-Agent/Agent Memory"
+for agent in main Knowledge-Architect IQ-Trade X-Affiliate; do
     AGENT_DIR="$OBSIDIAN_BASE/$agent"
     if [ -d "$AGENT_DIR" ]; then
         echo "✅ Obsidian: Agent Memory/$agent exists"

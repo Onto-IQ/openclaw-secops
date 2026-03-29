@@ -86,19 +86,19 @@ objectives:
 |---------|----------|
 | Daily Log | `memory/YYYY-MM-DD.md` |
 | Long-term | `MEMORY.md` (ตัวเอง) |
-| สื่อสารกับพี่เอก | `Obsidian/05 Journal/Agent Memory/Course-Archiect/` |
+| สื่อสารกับพี่เอก | `Obsidian/03 Spaces/Multi-Agent/Agent Memory/Course-Architect/` |
 
 ### ที่เก็บใน Obsidian
 
 | ใครเขียน | ที่ | Template |
 |-----------|-----|----------|
 | **พี่เอก** | `05 Journal/Thoughts/` | Template - Thoughts for AI.md |
-| **ผม (Course-Archiect)** | `05 Journal/Agent Memory/Course-Archiect/` | Template - Agent Daily Summary.md |
+| **ผม (Course-Architect)** | `03 Spaces/Multi-Agent/Agent Memory/Course-Architect/` | Template - Agent Daily Summary.md |
 
 ### กฎการเขียน
 
 1. **ทุก task สำเร็จ** → เขียนสรุปลง `memory/YYYY-MM-DD.md`
-2. **สื่อสารกับพี่เอก** → เขียนลง `Obsidian/05 Journal/Agent Memory/Course-Archiect/`
+2. **สื่อสารกับพี่เอก** → เขียนลง `Obsidian/03 Spaces/Multi-Agent/Agent Memory/Course-Architect/`
 3. **อ่านความต้องการพี่เอก** → ดู `Obsidian/05 Journal/Thoughts/`
 4. **ดึงความรู้** → ดู `Obsidian/04 Vault/Courses/`
 5. **ถามเรื่องเก่า** → ใช้ `memory_search` ก่อนเสมอ

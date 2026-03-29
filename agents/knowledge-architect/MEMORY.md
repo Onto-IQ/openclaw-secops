@@ -102,19 +102,19 @@ related:
 |---------|----------|
 | Daily Log | `memory/YYYY-MM-DD.md` |
 | Long-term | `MEMORY.md` (ตัวเอง) |
-| สื่อสารกับพี่เอก | `Obsidian/05 Journal/Agent Memory/Knowledge-Archiect/` |
+| สื่อสารกับพี่เอก | `Obsidian/03 Spaces/Multi-Agent/Agent Memory/Knowledge-Architect/` |
 
 ### ที่เก็บใน Obsidian
 
 | ใครเขียน | ที่ | Template |
 |-----------|-----|----------|
 | **พี่เอก** | `05 Journal/Thoughts/` | Template - Thoughts for AI.md |
-| **ผม (Knowledge-Architect)** | `05 Journal/Agent Memory/Knowledge-Architect/` | Template - Agent Daily Summary.md |
+| **ผม (Knowledge-Architect)** | `03 Spaces/Multi-Agent/Agent Memory/Knowledge-Architect/` | Template - Agent Daily Summary.md |
 
 ### กฎการเขียน
 
 1. **ทุก task สำเร็จ** → เขียนสรุปลง `memory/YYYY-MM-DD.md`
-2. **สื่อสารกับพี่เอก** → เขียนลง `Obsidian/05 Journal/Agent Memory/Knowledge-Archiect/`
+2. **สื่อสารกับพี่เอก** → เขียนลง `Obsidian/03 Spaces/Multi-Agent/Agent Memory/Knowledge-Architect/`
 3. **อ่านความต้องการพี่เอก** → ดู `Obsidian/05 Journal/Thoughts/`
 4. **ถามเรื่องเก่า** → ใช้ `memory_search` ก่อนเสมอ
 
@@ -163,7 +163,7 @@ Before creating files in new vault:
 - Section "เรียนรู้จากงาน" ว่าง → ไม่มี value
 
 **แก้ไข:**
-- สร้างโฟลเดอร์ `Obsidian/05 Journal/Agent Memory/Knowledge-Architect/`
+- สร้างโฟลเดอร์ `Obsidian/03 Spaces/Multi-Agent/Agent Memory/Knowledge-Architect/` (ย้ายมาจาก `05 Journal/` ภายหลัง)
 - แก้ typo → `Knowledge-Architect`
 - เพิ่ม lessons learned จริง
 

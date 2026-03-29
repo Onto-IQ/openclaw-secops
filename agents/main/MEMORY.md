@@ -17,7 +17,7 @@ Main agent สำหรับ:
 |--------|---------|
 | Daily Log | `memory/YYYY-MM-DD.md` |
 | Long-term | `MEMORY.md` (ไฟล์นี้) |
-| สื่อสารกับพี่เอก | `Obsidian/05 Journal/Agent Memory/main/` |
+| สื่อสารกับพี่เอก | `Obsidian/03 Spaces/Multi-Agent/Agent Memory/main/` |
 | งานข้าม agent / handoff | `vault/03 Spaces/Multi-Agent/` (รายละเอียดด้านล่าง) |
 
 ### Cross-agent handoff (SSOT)
@@ -121,14 +121,14 @@ Based on Reddit research on multi-agent systems.
 - **main** = Coordinator
 - **Specialist agents** = Workers (`memory/` ราย agent + handoff ใน vault)
 - **`vault/03 Spaces/Multi-Agent/`** = SSOT สำหรับงานข้าม agent (`shared/`, `workflow/`, `openclaw/<id>/`)
-- **`05 Journal/Agent Memory/`** = บันทึกต่อมนุษย์ราย agent
+- **`03 Spaces/Multi-Agent/Agent Memory/`** = บันทึกต่อมนุษย์ราย agent (รวมอยู่ใต้ Multi-Agent)
 - **memory_search** = ค้นผ่าน QMD (รวม collection `obsidian`)
 
 ### Flow
 1. Workers produce output:
    - `memory/YYYY-MM-DD.md` ใน workspace ตัวเอง
    - งานข้าม agent → `vault/03 Spaces/Multi-Agent/shared/` หรือ `.../openclaw/<agent-id>/`
-   - สื่อสารกับพี่เอก → `vault/05 Journal/Agent Memory/<agent>/`
+   - สื่อสารกับพี่เอก → `vault/03 Spaces/Multi-Agent/Agent Memory/<โฟลเดอร์ agent>/`
 2. Workers finish → notify coordinator
 3. Coordinator รวบรวมผ่าน `memory_search` + อ่าน handoff ใน Multi-Agent
 4. ตัดสินใจระยะยาว → `main/MEMORY.md`

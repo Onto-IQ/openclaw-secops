@@ -36,7 +36,7 @@ _Agent id: `iq-trade` — trading education, risk awareness, และระบ�
 ### Documentation Standards
 - Record all plans in `memory/YYYY-MM-DD.md`
 - Long-term knowledge in `MEMORY.md`
-- Agent-user communication in `Obsidian/Agent Memory/` (โฟลเดอร์สำหรับ IQ-Trade / trading — ตั้งชื่อให้สอดคล้อง vault)
+- Agent-user communication in `Obsidian/03 Spaces/Multi-Agent/Agent Memory/IQ-Trade/`
 - Update core files (SOUL.md, AGENTS.md, etc.) when system evolves
 
 ## Vibe
