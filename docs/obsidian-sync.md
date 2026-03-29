@@ -10,21 +10,34 @@
 
 1. **แผน Obsidian Sync** (สมัครและล็อกอินบัญชี Obsidian ได้)
 2. **คลังบนคลาวด์ (remote vault)** — สร้าง/เปิดใช้ Sync จากแอป Obsidian บนเดสก์ท็อปหรือมือถือก่อนได้ (จะได้มี “remote” ให้ `ob` ผูก)
-3. **ติดตั้ง Obsidian CLI (`ob`)** บน VPS ตาม [Obsidian CLI](https://obsidian.md/help/cli) แล้วเช็กว่าเรียกได้:
+3. **ติดตั้งตัว headless (`ob`)** — คนละชุดกับแอป Obsidian บนเดสก์ท็อป: ใช้แพ็กเกจ [obsidian-headless](https://github.com/obsidianmd/obsidian-headless) (npm) ซึ่งเป็นตัวที่หน้า [Headless Sync](https://obsidian.md/help/sync/headless) อ้างถึงสำหรับ `ob sync*` บนเซิร์ฟเวอร์
 
    ```bash
+   npm install -g obsidian-headless
    command -v ob && ob --version
    ```
 
-   ถ้ายังไม่มีไบนารี ให้ติดตั้งให้จบก่อน แล้วค่อยทำขั้นตอนด้านล่าง (การ “ติดตั้ง headless” หมายถึงใช้คำสั่ง `ob sync*` บนเซิร์ฟเวอร์ ไม่ใช่แพ็กเกจแยกชื่อ headless)
+   ถ้า `command -v ob` ว่าง แต่ติดตั้งแล้ว ให้เช็ก prefix ของ npm (`npm config get prefix`) แล้วเพิ่ม `.../bin` เข้า `PATH` หรือสร้าง symlink เช่น:
+
+   ```bash
+   ln -sf "$(npm config get prefix)/bin/ob" /usr/local/bin/ob
+   ```
+
+   (แยกจาก [Obsidian CLI](https://obsidian.md/cli) แบบ `obsidian …` ที่ผูกกับแอป GUI)
 
 ---
 
 ## ตั้งค่าครั้งแรก (ทำบน VPS แบบโต้ตอบ)
 
-รันขั้นตอนล็อกอิน/ยืนยันตัวตนตาม **Quick start** ในหน้า [Headless Sync](https://obsidian.md/help/sync/headless) (อาจมี URL หรือรหัสให้เปิดบนเบราว์เซอร์)
+1. **ล็อกอินบัญชี Obsidian (บังคับก่อน `sync-setup`)** — รันบน VPS (ต้องมี TTY / หรือส่งอีเมล–รหัส–MFA ตามที่ระบบถาม):
 
-จากนั้นลำดับคำสั่งที่มักใช้ (ชื่อคำสั่งตรงกับเมนูในคู่มือทางการ):
+   ```bash
+   ob login
+   ```
+
+   มีตัวเลือก `ob login --email … --password … --mfa …` ถ้าไม่ต้องการ prompt (ระวังเรื่องประวัติคำสั่งและการรั่วรหัส)
+
+2. จากนั้นลำดับคำสั่งที่มักใช้ (ชื่อคำสั่งตรงกับเมนูในคู่มือ [Headless Sync](https://obsidian.md/help/sync/headless)):
 
 | ขั้น | คำสั่ง (ตัวอย่าง) | จุดประสงค์ |
 |------|-------------------|------------|
