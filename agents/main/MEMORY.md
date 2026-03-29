@@ -89,7 +89,7 @@ Before session end or model switch, write HANDOVER section to `memory/YYYY-MM-DD
 - โอน Obsidian Auto-commit และ Agent Memory Reminder → `knowledge-architect`
 - โอน X-Monitor BlackShark → `x-affiliate`
 - ลบ `workspace-knowledge/` (redundant)
-- ลบ `agents/finance/memory/` (stale)
+- (ประวัติ) เคยลบ `agents/finance/memory/` ที่ stale — agent ปัจจุบันคือ `iq-trade` ที่ `agents/iq-trade/memory/`
 - Merge `learnings/LEARNINGS.md` → ไฟล์นี้
 - สร้าง MEMORY.md ให้ main agent
 
@@ -101,7 +101,7 @@ Before session end or model switch, write HANDOVER section to `memory/YYYY-MM-DD
 |-------|-----------|---------|
 | main | `workspace/main/` | ศูนย์กลาง, orchestration |
 | knowledge-architect | `workspace/knowledge-architect/` | Obsidian, knowledge mgmt |
-| finance | `workspace/finance/` | Trading bot |
+| iq-trade | `workspace/finance/` (ibot) + `agents/iq-trade/` | Trading / iBot agent |
 | x-affiliate | `workspace/x-affiliate/` | X/Twitter monitoring |
 
 ---

@@ -11,7 +11,7 @@
 - main
 - knowledge-architect
 - course-architect
-- finance (shared context เท่านั้น)
+- iq-trade (trading / iBot; shared context กับ `workspace/finance`)
 - market-news-agent
 - market-pulse-agent
 - และทุก sub-agents อื่นๆ

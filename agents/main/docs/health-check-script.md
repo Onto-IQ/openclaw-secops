@@ -5,7 +5,7 @@
 echo "=== Multi-Agent Health Check: $(date) ==="
 
 # 1. Check MEMORY.md exists for all agents
-for agent in main knowledge-architect finance iq-x course-architect iq-scout iq-analyst; do
+for agent in main knowledge-architect iq-trade iq-x course-architect iq-scout iq-analyst; do
     MEMORY_FILE="/root/openclaw/agents/$agent/MEMORY.md"
     if [ -f "$MEMORY_FILE" ]; then
         echo "✅ $agent: MEMORY.md exists"
@@ -17,7 +17,7 @@ done
 echo ""
 
 # 2. Check memory folders exist
-for agent in main knowledge-architect finance x-affiliate; do
+for agent in main knowledge-architect iq-trade iq-x; do
     MEMORY_DIR="/root/.openclaw/workspace/$agent/memory"
     if [ -d "$MEMORY_DIR" ]; then
         LATEST=$(ls -t "$MEMORY_DIR" | tail -1)
@@ -43,7 +43,7 @@ done
 echo ""
 
 # 4. Check for recent activity (within 7 days)
-for agent in main knowledge-architect finance x-affiliate; do
+for agent in main knowledge-architect iq-trade iq-x; do
     MEMORY_DIR="/root/.openclaw/workspace/$agent/memory"
     if [ -d "$MEMORY_DIR" ]; then
         RECENT_FILES=$(find "$MEMORY_DIR" -name "*.md" -mtime -7 2>/dev/null)

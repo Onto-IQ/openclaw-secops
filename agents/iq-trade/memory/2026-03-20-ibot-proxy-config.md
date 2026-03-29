@@ -1,6 +1,6 @@
 # Session: 2026-03-20 20:40:46 UTC
 
-- **Session Key**: agent:finance:telegram:direct:1605360844
+- **Session Key**: agent:iq-trade:telegram:direct:1605360844
 - **Session ID**: 832ec122-1695-4367-9320-3c46779db97b
 - **Source**: telegram
 

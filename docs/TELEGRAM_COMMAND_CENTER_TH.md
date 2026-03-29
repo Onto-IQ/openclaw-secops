@@ -25,7 +25,7 @@
 
 - **ไม่ใช่ที่เก็บความรู้หลัก** — ความรู้และ Brand Voice อยู่ที่ **Obsidian vault** (`/root/obsidian/Onto-IQ`); Telegram เป็นแค่ช่องสนทนา  
 - **ไม่ใช่โฟลเดอร์ในเซิร์ฟเวอร์** — ชื่อ “Command Center” เป็นชื่อเรียก workflow เท่านั้น จะตั้งชื่อกลุ่มใน Telegram ว่า “Onto-IQ HQ” หรือ “Command Center” ก็ได้  
-- **ไม่ได้แทนที่บอทอื่นทั้งหมด** — บอท **finance**, **knowledge-architect**, **iq-x** (DM แยก) ยังใช้ได้ตามเดิมสำหรับงานอื่น; กลุ่มนี้โฟกัสเฉพาะ **สาย Onto-IQ แบบหลายห้องในที่เดียว**  
+- **ไม่ได้แทนที่บอทอื่นทั้งหมด** — บอท **iq-trade** (เดิมชื่อ finance), **knowledge-architect**, **iq-x** (DM แยก) ยังใช้ได้ตามเดิมสำหรับงานอื่น; กลุ่มนี้โฟกัสเฉพาะ **สาย Onto-IQ แบบหลายห้องในที่เดียว**  
 - **ไม่ใช่การที่ agent คุยกันเองในแชท** — แต่ละ topic ไปคนละ session; การประสานทำผ่าน **vault / คำสั่งคุณ / agentToAgent** (อธิบายในหัวข้อถัดไป)
 
 **ทำไมถึงออกแบบแบบนี้**
@@ -91,7 +91,7 @@ flowchart TB
 ## แนวทางที่แนะนำ (บอทเดียวในกลุ่ม Forum)
 
 1. ใช้บอท **`channels.telegram.accounts.main`** (บอทหลัก) เป็น bot เดียวในกลุ่ม Command Center  
-2. **อย่า**ใส่บอท `iq-x`, `finance`, `knowledge-architect` ในกลุ่มเดียวกันถ้าไม่จำเป็น — จะได้ไม่สับสนเรื่อง routing และ token  
+2. **อย่า**ใส่บอท `iq-x`, `iq-trade`, `knowledge-architect` ในกลุ่มเดียวกันถ้าไม่จำเป็น — จะได้ไม่สับสนเรื่อง routing และ token  
 3. งาน Money-Hub ที่เคยผูกบอท `iq-x` แยก ถ้าย้ายมา Forum แล้ว ข้อความใน Money-Hub จะไป agent `iq-x` ผ่าน **`topics.*.agentId`** ไม่ใช่ผ่าน binding ของบอทแยก
 
 ---
@@ -142,7 +142,7 @@ flowchart TB
 
 นำค่าไปใส่ใต้ **`channels.telegram`** คีย์ **`groups`** (ระดับเดียวกับ `accounts`):
 
-> **สำคัญ — หลาย Telegram account:** ถ้าใน `channels.telegram.accounts` มีมากกว่า 1 บัญชี (เช่น `main` + `finance` + `iq-x`) OpenClaw **จะไม่ดึง** `channels.telegram.groups` มาใช้กับบอท `main` โดยอัตโนมัติ คุณต้อง **คัดลอกบล็อก `groups` เดียวกัน** ไปใส่ใน **`channels.telegram.accounts.main.groups`** ด้วย ไม่งั้น topic → `agentId` จะไม่ทำงาน (จะตอบเป็น `main` ตาม binding) — รายละเอียดกู้คืน: [`TELEGRAM_FORUM_RECOVERY_TH.md`](TELEGRAM_FORUM_RECOVERY_TH.md)
+> **สำคัญ — หลาย Telegram account:** ถ้าใน `channels.telegram.accounts` มีมากกว่า 1 บัญชี (เช่น `main` + `iq-trade` + `iq-x`) OpenClaw **จะไม่ดึง** `channels.telegram.groups` มาใช้กับบอท `main` โดยอัตโนมัติ คุณต้อง **คัดลอกบล็อก `groups` เดียวกัน** ไปใส่ใน **`channels.telegram.accounts.main.groups`** ด้วย ไม่งั้น topic → `agentId` จะไม่ทำงาน (จะตอบเป็น `main` ตาม binding) — รายละเอียดกู้คืน: [`TELEGRAM_FORUM_RECOVERY_TH.md`](TELEGRAM_FORUM_RECOVERY_TH.md)
 
 ```json
 "groups": {
@@ -217,27 +217,27 @@ openclaw channels status --probe
 
 ---
 
-## FAQ: `openclaw doctor` เตือน finance / iq-x กับกลุ่ม Command Center — ต้องลบบอทไหม?
+## FAQ: `openclaw doctor` เตือน iq-trade / iq-x กับกลุ่ม Command Center — ต้องลบบอทไหม?
 
-**ไม่ต้องลบบอท `finance` หรือ `iq-x`**
+**ไม่ต้องลบบอท `iq-trade` หรือ `iq-x`**
 
 - บอท **`main`** → ใช้ในกลุ่ม Forum Command Center (หลาย topic → หลาย agent)  
-- บอท **`finance`** → ยังใช้สำหรับ **DM / งาน finance** ตาม `bindings` (แยกจากกลุ่ม Command Center)  
+- บอท **`iq-trade`** → ยังใช้สำหรับ **DM / งาน trading & iBot** ตาม `bindings` (แยกจากกลุ่ม Command Center)  
 - บอท **`iq-x`** → ยังใช้สำหรับ **DM / งาน X–affiliate** โดยตรงได้ แม้ในกลุ่มจะให้ topic Money-Hub ไป `iq-x` ผ่านบอท **main** แล้วก็ตาม  
 
 **ทำไมถึงมี warning**
 
 - คีย์ `channels.telegram.groups` เป็น **ระดับช่อง Telegram ทั้งหมด** ไม่ได้ผูกว่า “กลุ่มนี้ใช้ได้เฉพาะบัญชี main”  
 - `doctor` จึงไปลองตรวจว่า **ทุกบัญชีบอท** เข้าถึงกลุ่ม `-1003827417275` ได้หรือไม่  
-- บอท finance / iq-x **ไม่ได้ถูกเชิญ** เข้า Command Center (ซึ่งถูกต้องตามแนวทางบอทเดียวในกลุ่ม) → เลยขึ้นว่า group not reachable / chat not found **สำหรับบอทนั้นๆ** — ไม่ได้แปลว่าระบบพัง
+- บอท iq-trade / iq-x **ไม่ได้ถูกเชิญ** เข้า Command Center (ซึ่งถูกต้องตามแนวทางบอทเดียวในกลุ่ม) → เลยขึ้นว่า group not reachable / chat not found **สำหรับบอทนั้นๆ** — ไม่ได้แปลว่าระบบพัง
 
 **ควรทำอย่างไร**
 
 | ทางเลือก | เหมาะเมื่อ |
 |----------|------------|
 | **ไม่ทำอะไร (ยอมรับ warning)** | ใช้งานปกติได้ — กลุ่ม Command Center ใช้แค่บอท **main** |
-| **เชิญบอท finance / iq-x เข้ากลุ่ม** | **ไม่แนะนำ** — จะมีหลายบอทใน Forum, routing สับสน และไม่จำเป็น |
-| **ลบบอท finance / iq-x ออกจาก config** | เฉพาะเมื่อคุณ **ไม่ใช้** agent / ช่องทางนั้นแล้วเท่านั้น (ไม่ใช่เพราะแค่เตือน doctor) |
+| **เชิญบอท iq-trade / iq-x เข้ากลุ่ม** | **ไม่แนะนำ** — จะมีหลายบอทใน Forum, routing สับสน และไม่จำเป็น |
+| **ลบบอท iq-trade / iq-x ออกจาก config** | เฉพาะเมื่อคุณ **ไม่ใช้** agent / ช่องทางนั้นแล้วเท่านั้น (ไม่ใช่เพราะแค่เตือน doctor) |
 
 สรุป: warning นี้เป็น **ผลจากการตรวจสุขภาพแบบครอบคลุมทุกบัญชี** ไม่ใช่คำสั่งให้ลบบอทครับ
 

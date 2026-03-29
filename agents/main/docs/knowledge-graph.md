@@ -4,8 +4,8 @@
 ใช้ Wikilink และ Tag เพื่อช่วย QMD ค้นหาเชื่อมโยงได้ดีขึ้น
 
 ## Projects
-### [[finance-trading]] #finance #trading
-Trading system และ strategies สำหรับ finance team
+### [[finance-trading]] #iq-trade #trading
+Trading system และ strategies สำหรับ IQ-Trade (ibot / workspace `finance`)
 
 ### [[market-analysis]] #market #analysis #news
 Market news analysis และ research reports

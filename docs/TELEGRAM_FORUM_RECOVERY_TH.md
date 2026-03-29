@@ -23,7 +23,7 @@
 ### สาเหตุที่พบบ่อยที่สุด (multi-account)
 
 OpenClaw รวม `channels.telegram.groups` เข้ากับบอท **เฉพาะเมื่อมีบัญชี Telegram แค่บัญชีเดียว**  
-ถ้ามีหลาย key ใน `channels.telegram.accounts` (เช่น `main`, `finance`, `iq-x`, …) ระบบจะใช้ **`accounts.<id>.groups` เท่านั้น** — ถ้า `main` ไม่มี `groups` ภายใน account → **ไม่มี topic routing** → ตกไป binding ของ main
+ถ้ามีหลาย key ใน `channels.telegram.accounts` (เช่น `main`, `iq-trade`, `iq-x`, …) ระบบจะใช้ **`accounts.<id>.groups` เท่านั้น** — ถ้า `main` ไม่มี `groups` ภายใน account → **ไม่มี topic routing** → ตกไป binding ของ main
 
 **วิธีแก้:** คัดลอกบล็อก `groups` (กลุ่มเดียวกับ Forum) ไปใส่ใน:
 
@@ -89,7 +89,7 @@ openclaw logs --follow
 
 ---
 
-## `openclaw doctor` เตือนกลุ่ม Command Center กับบอท finance / iq-x
+## `openclaw doctor` เตือนกลุ่ม Command Center กับบอท iq-trade / iq-x
 
 มักเป็น **พฤติกรรมปกติ** — doctor ไปลองทุก account แต่กลุ่มนี้มีแค่บอท main  
 ไม่จำเป็นต้องลบบอทอื่นเพราะ warning นี้ — อ่าน FAQ ใน [`TELEGRAM_COMMAND_CENTER_TH.md`](TELEGRAM_COMMAND_CENTER_TH.md)

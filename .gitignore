@@ -7,8 +7,8 @@
 .env.*
 !.env.example
 
-# Large / separate project — track only OpenClaw agent persona files at finance root if needed
-agents/finance/ibot/
+# Large / separate project — track only OpenClaw agent persona files at iq-trade root if needed
+agents/iq-trade/ibot/
 
 # Secrets and local state (do not version)
 **/api-keys.json

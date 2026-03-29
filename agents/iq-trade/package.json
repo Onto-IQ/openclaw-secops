@@ -1,5 +1,5 @@
 {
-  "name": "finance-workspace",
+  "name": "iq-trade-workspace",
   "private": true,
   "scripts": {
     "tv:scraper": "node scripts/tradingview/scraper.js",

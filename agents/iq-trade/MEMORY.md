@@ -1,10 +1,10 @@
-# MEMORY.md — Finance
+# MEMORY.md — IQ-Trade
 
 ---
 
 ## Purpose
 
-- งาน trading / finance bot ตาม workspace นี้
+- งาน trading / iBot ตาม workspace นี้ (runtime ยังใช้ `~/.openclaw/workspace/finance/` สำหรับ ibot)
 - งานข้าม agent ที่เกี่ยว Onto-IQ ใช้ vault ด้านล่าง
 
 ---
@@ -24,6 +24,6 @@
 |--------|------|
 | Brief / context ร่วม | `vault/03 Spaces/Multi-Agent/shared/` |
 | Workflow log | `vault/03 Spaces/Multi-Agent/workflow/` |
-| Deliverable ราย agent | `vault/03 Spaces/Multi-Agent/openclaw/finance/` |
+| Deliverable ราย agent | `vault/03 Spaces/Multi-Agent/openclaw/iq-trade/` |
 
-ชื่อไฟล์: `finance-<type>-YYYY-MM-DD-<slug>.md` — ดู `vault/03 Spaces/Multi-Agent/README.md`
+ชื่อไฟล์: `iq-trade-<type>-YYYY-MM-DD-<slug>.md` — ดู `vault/03 Spaces/Multi-Agent/README.md`

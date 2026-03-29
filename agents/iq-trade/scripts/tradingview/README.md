@@ -4,7 +4,7 @@
 
 ## รัน
 
-จาก root ของ `finance/` (ให้ `node_modules/playwright` อยู่ระดับเดียวกับ `package.json`):
+จาก root ของ `agents/iq-trade/` (ให้ `node_modules/playwright` อยู่ระดับเดียวกับ `package.json`):
 
 ```bash
 cd /root/.openclaw/workspace/finance
