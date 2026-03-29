@@ -17,7 +17,9 @@ Main agent สำหรับ:
 |--------|---------|
 | Daily Log | `memory/YYYY-MM-DD.md` |
 | Long-term | `MEMORY.md` (ไฟล์นี้) |
-| สื่อสารกับพี่เอก | `Obsidian/03 Spaces/Multi-Agent/openclaw/main/journal/` |
+| สื่อสารกับพี่เอก (journal ราย agent) | `Obsidian/03 Spaces/Multi-Agent/openclaw/main/journal/` |
+| **Human-in-the-loop ชั้น 1** | `vault/03 Spaces/Multi-Agent/shared/human-inbox/` |
+| **ชั้น 2 — แนวคิดถาวร** | `vault/02 Cards/Ideas/` |
 | งานข้าม agent / handoff | `vault/03 Spaces/Multi-Agent/` (รายละเอียดด้านล่าง) |
 
 ### Cross-agent handoff (SSOT)
@@ -28,7 +30,7 @@ Main agent สำหรับ:
 
 | ประเภท | Path |
 |--------|------|
-| Brief / context ร่วม | `vault/03 Spaces/Multi-Agent/shared/` |
+| Brief / context ร่วม | `vault/03 Spaces/Multi-Agent/shared/` (รวม `shared/human-inbox/` สำหรับคำขอมนุษย์) |
 | Workflow log | `vault/03 Spaces/Multi-Agent/workflow/` |
 | Deliverable ราย agent (OpenClaw) | `vault/03 Spaces/Multi-Agent/openclaw/<agent-id>/` |
 
@@ -39,7 +41,7 @@ Main agent สำหรับ:
 ### กฎการเขียน
 
 1. **ทุก task สำเร็จ** → เขียนสรุปลง `memory/YYYY-MM-DD.md`
-2. **สื่อสารกับพี่เอก** → เขียนลง Obsidian Agent Memory
+2. **สื่อสารกับพี่เอก** → journal ที่ `openclaw/main/journal/`; ถ้าเป็น **คำขอเชิงปฏิบัติการ** ชี้มนุษย์ไป `shared/human-inbox/` (ดู `Multi-Agent/README.md`)
 3. **ถามเรื่องเก่า** → ใช้ `memory_search` ก่อนเสมอ
 
 ---
@@ -128,7 +130,8 @@ Based on Reddit research on multi-agent systems.
 1. Workers produce output:
    - `memory/YYYY-MM-DD.md` ใน workspace ตัวเอง
    - งานข้าม agent → `vault/03 Spaces/Multi-Agent/shared/` หรือ `.../openclaw/<agent-id>/`
-   - สื่อสารกับพี่เอก → `vault/03 Spaces/Multi-Agent/openclaw/<agent-id>/journal/`
+   - **อ่านคำขอมนุษย์** → `vault/03 Spaces/Multi-Agent/shared/human-inbox/` ก่อน แล้ว `02 Cards/Ideas/` สำหรับแนวคิดถาวร
+   - สื่อสารกับพี่เอก (journal ราย agent) → `vault/03 Spaces/Multi-Agent/openclaw/<agent-id>/journal/`
 2. Workers finish → notify coordinator
 3. Coordinator รวบรวมผ่าน `memory_search` + อ่าน handoff ใน Multi-Agent
 4. ตัดสินใจระยะยาว → `main/MEMORY.md`

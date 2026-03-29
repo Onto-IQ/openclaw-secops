@@ -27,6 +27,8 @@
 | ประเภท | Path |
 |--------|------|
 | Brief / context ร่วม | `vault/03 Spaces/Multi-Agent/shared/` |
+| Human-in-the-loop ชั้น 1 | `vault/03 Spaces/Multi-Agent/shared/human-inbox/` |
+| ชั้น 2 (แนวคิดถาวร) | `vault/02 Cards/Ideas/` |
 | Workflow log | `vault/03 Spaces/Multi-Agent/workflow/` |
 | Deliverable ราย agent | `vault/03 Spaces/Multi-Agent/openclaw/course-architect/` |
 
@@ -92,14 +94,15 @@ objectives:
 
 | ใครเขียน | ที่ | Template |
 |-----------|-----|----------|
-| **พี่เอก** | `05 Journal/Thoughts/` | Template - Thoughts for AI.md |
+| **พี่เอก — งาน/คำขอ** | `03 Spaces/Multi-Agent/shared/human-inbox/` | `Template - Human request for agents.md` |
+| **พี่เอก — legacy** | `05 Journal/Thoughts/` | Template - Thoughts for AI.md |
 | **ผม (Course-Architect)** | `03 Spaces/Multi-Agent/openclaw/course-architect/journal/` | เทมเพลตใน `Multi-Agent/shared/` |
 
 ### กฎการเขียน
 
 1. **ทุก task สำเร็จ** → เขียนสรุปลง `memory/YYYY-MM-DD.md`
 2. **สื่อสารกับพี่เอก** → เขียนลง `Obsidian/03 Spaces/Multi-Agent/openclaw/course-architect/journal/`
-3. **อ่านความต้องการพี่เอก** → ดู `Obsidian/05 Journal/Thoughts/`
+3. **อ่านความต้องการพี่เอก** → `shared/human-inbox/` ก่อน → `02 Cards/Ideas/` → `05 Journal/Thoughts/` (legacy)
 4. **ดึงความรู้** → ดู `Obsidian/04 Vault/Courses/`
 5. **ถามเรื่องเก่า** → ใช้ `memory_search` ก่อนเสมอ
 

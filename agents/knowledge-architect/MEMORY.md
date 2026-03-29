@@ -35,6 +35,8 @@
 | ประเภท | Path |
 |--------|------|
 | Brief / context ร่วม | `vault/03 Spaces/Multi-Agent/shared/` |
+| **Human-in-the-loop ชั้น 1** (คำขอมนุษย์ → agent) | `vault/03 Spaces/Multi-Agent/shared/human-inbox/` |
+| **ชั้น 2** (แนวคิดถาวร) | `vault/02 Cards/Ideas/` (ตาม `Onto-IQ/CLAUDE.md`) |
 | Workflow log | `vault/03 Spaces/Multi-Agent/workflow/` |
 | Deliverable ราย agent | `vault/03 Spaces/Multi-Agent/openclaw/knowledge-architect/` |
 
@@ -108,14 +110,15 @@ related:
 
 | ใครเขียน | ที่ | Template |
 |-----------|-----|----------|
-| **พี่เอก** | `05 Journal/Thoughts/` | Template - Thoughts for AI.md |
+| **พี่เอก — งาน/คำขอล่าสุด** | `03 Spaces/Multi-Agent/shared/human-inbox/` | `human-inbox/Template - Human request for agents.md` |
+| **พี่เอก — legacy / ส่วนตัว** | `05 Journal/Thoughts/` | Template - Thoughts for AI.md |
 | **ผม (Knowledge-Architect)** | `03 Spaces/Multi-Agent/openclaw/knowledge-architect/journal/` | `shared/Template - Agent Daily Summary.md` |
 
 ### กฎการเขียน
 
 1. **ทุก task สำเร็จ** → เขียนสรุปลง `memory/YYYY-MM-DD.md`
 2. **สื่อสารกับพี่เอก** → เขียนลง `Obsidian/03 Spaces/Multi-Agent/openclaw/knowledge-architect/journal/`
-3. **อ่านความต้องการพี่เอก** → ดู `Obsidian/05 Journal/Thoughts/`
+3. **อ่านความต้องการพี่เอก** → **`shared/human-inbox/` ก่อน** → แล้ว `02 Cards/Ideas/` สำหรับแนวคิดถาวร → `05 Journal/Thoughts/` ถ้ายังใช้ legacy
 4. **ถามเรื่องเก่า** → ใช้ `memory_search` ก่อนเสมอ
 
 ---
