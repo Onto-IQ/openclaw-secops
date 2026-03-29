@@ -5,7 +5,7 @@
 ## Purpose
 
 - งาน trading / iBot ตาม workspace นี้ (runtime ยังใช้ `~/.openclaw/workspace/finance/` สำหรับ ibot)
-- งานข้าม agent ที่เกี่ยว Onto-IQ ใช้ vault ด้านล่าง
+- **Vault:** ใช้ **`03 Spaces/Multi-Agent/`** (openclaw/iq-trade, journal, shared, workflow) เป็น SSOT ข้าม agent — **ไม่ใช่** “ไม่แตะ vault”; แต่ **ไม่** เป็น owner ของ `02 Cards/` / librarian (มอบ KA)
 
 ---
 
@@ -22,7 +22,7 @@
 
 | ประเภท | Path |
 |--------|------|
-| Brief / context ร่วม | `vault/03 Spaces/Multi-Agent/shared/` |
+| Brief / context ร่วม | `vault/03 Spaces/Multi-Agent/shared/` (รวม `shared/human-inbox/` เมื่อเกี่ยวข้อง) |
 | Workflow log | `vault/03 Spaces/Multi-Agent/workflow/` |
 | Deliverable ราย agent | `vault/03 Spaces/Multi-Agent/openclaw/iq-trade/` |
 
