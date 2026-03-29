@@ -213,6 +213,32 @@ openclaw channels status --probe
 
 ---
 
+## FAQ: `openclaw doctor` เตือน finance / iq-x กับกลุ่ม Command Center — ต้องลบบอทไหม?
+
+**ไม่ต้องลบบอท `finance` หรือ `iq-x`**
+
+- บอท **`main`** → ใช้ในกลุ่ม Forum Command Center (หลาย topic → หลาย agent)  
+- บอท **`finance`** → ยังใช้สำหรับ **DM / งาน finance** ตาม `bindings` (แยกจากกลุ่ม Command Center)  
+- บอท **`iq-x`** → ยังใช้สำหรับ **DM / งาน X–affiliate** โดยตรงได้ แม้ในกลุ่มจะให้ topic Money-Hub ไป `iq-x` ผ่านบอท **main** แล้วก็ตาม  
+
+**ทำไมถึงมี warning**
+
+- คีย์ `channels.telegram.groups` เป็น **ระดับช่อง Telegram ทั้งหมด** ไม่ได้ผูกว่า “กลุ่มนี้ใช้ได้เฉพาะบัญชี main”  
+- `doctor` จึงไปลองตรวจว่า **ทุกบัญชีบอท** เข้าถึงกลุ่ม `-1003827417275` ได้หรือไม่  
+- บอท finance / iq-x **ไม่ได้ถูกเชิญ** เข้า Command Center (ซึ่งถูกต้องตามแนวทางบอทเดียวในกลุ่ม) → เลยขึ้นว่า group not reachable / chat not found **สำหรับบอทนั้นๆ** — ไม่ได้แปลว่าระบบพัง
+
+**ควรทำอย่างไร**
+
+| ทางเลือก | เหมาะเมื่อ |
+|----------|------------|
+| **ไม่ทำอะไร (ยอมรับ warning)** | ใช้งานปกติได้ — กลุ่ม Command Center ใช้แค่บอท **main** |
+| **เชิญบอท finance / iq-x เข้ากลุ่ม** | **ไม่แนะนำ** — จะมีหลายบอทใน Forum, routing สับสน และไม่จำเป็น |
+| **ลบบอท finance / iq-x ออกจาก config** | เฉพาะเมื่อคุณ **ไม่ใช้** agent / ช่องทางนั้นแล้วเท่านั้น (ไม่ใช่เพราะแค่เตือน doctor) |
+
+สรุป: warning นี้เป็น **ผลจากการตรวจสุขภาพแบบครอบคลุมทุกบัญชี** ไม่ใช่คำสั่งให้ลบบอทครับ
+
+---
+
 ## Obsidian workflow (สั้นๆ)
 
 - Editor อ่านแนวทางใน vault ผ่าน symlink `vault` → ใช้โฟลเดอร์ที่ตกลง เช่น `vault/Strategy`  
