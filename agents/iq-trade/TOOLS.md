@@ -30,7 +30,7 @@
 | รายการ | Path |
 |--------|------|
 | Vault | `/root/.openclaw/obsidian/Onto-IQ` |
-| Agent Memory | `03 Spaces/Multi-Agent/Agent Memory/IQ-Trade/` |
+| Journal (Obsidian) | `03 Spaces/Multi-Agent/openclaw/iq-trade/journal/` |
 | Thoughts (พี่เอก) | `05 Journal/Thoughts/` |
 
 ## OpenClaw

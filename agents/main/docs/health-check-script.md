@@ -29,14 +29,14 @@ done
 
 echo ""
 
-# 3. Check Obsidian Agent Memory folders (under Multi-Agent)
-OBSIDIAN_BASE="/root/.openclaw/obsidian/Onto-IQ/03 Spaces/Multi-Agent/Agent Memory"
-for agent in main Knowledge-Architect IQ-Trade X-Affiliate; do
-    AGENT_DIR="$OBSIDIAN_BASE/$agent"
-    if [ -d "$AGENT_DIR" ]; then
-        echo "✅ Obsidian: Agent Memory/$agent exists"
+# 3. Check Obsidian journal folders (openclaw/<agent-id>/journal/)
+OBSIDIAN_MA="/root/.openclaw/obsidian/Onto-IQ/03 Spaces/Multi-Agent/openclaw"
+for agent in main knowledge-architect iq-trade iq-x course-architect; do
+    JDIR="$OBSIDIAN_MA/$agent/journal"
+    if [ -d "$JDIR" ]; then
+        echo "✅ Obsidian: openclaw/$agent/journal exists"
     else
-        echo "❌ Obsidian: Agent Memory/$agent MISSING (create it!)"
+        echo "⚠️  Obsidian: openclaw/$agent/journal missing (optional — mkdir when needed)"
     fi
 done
 
