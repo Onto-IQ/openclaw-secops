@@ -12,6 +12,7 @@ agents/finance/ibot/
 
 # Secrets and local state (do not version)
 **/api-keys.json
+agents/iq-x/agent/
 **/auth-profiles.json
 **/shopee-affiliate.json
 **/twitterapi-config.json
