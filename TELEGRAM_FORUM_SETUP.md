@@ -1,26 +1,16 @@
-# Telegram Forum Command Center
+# Telegram Forum Command Center (EN)
 
-Use one forum group (with the **main** bot invited) and map each forum topic thread ID to an agent.
+**Full Thai guide:** [`docs/TELEGRAM_COMMAND_CENTER_TH.md`](docs/TELEGRAM_COMMAND_CENTER_TH.md)
 
-## Steps
+## Quick steps
 
-1. Create forum topics: IQ-Radar, Content-Studio, Money-Hub, TikTok-Lab (and optionally IQ-Deep-Dive for `iq-analyst`).
-2. Get the group chat id (negative, e.g. `-1001234567890`) and each topic `message_thread_id` (from Telegram / OpenClaw directory tools).
-3. Merge the following under `channels.telegram` in `~/.openclaw/openclaw.json` (replace placeholders):
+1. Create a **Forum** supergroup; add topics: IQ-Radar, Content-Studio, Money-Hub, TikTok-Lab (optional: IQ-Deep-Dive → `iq-analyst`).
+2. Invite only the **`main`** Telegram bot into that group (recommended).
+3. Read group chat id (negative) and each topic `message_thread_id` (via logs or Bot API).
+4. Merge the `groups` block from [`config-snippets/telegram-forum-groups.json`](config-snippets/telegram-forum-groups.json) into `channels.telegram` in `~/.openclaw/openclaw.json` (replace all `REPLACE_*` placeholders with string ids).
+5. `openclaw gateway restart` and test one message per topic.
 
-```json
-"groups": {
-  "YOUR_GROUP_CHAT_ID": {
-    "topics": {
-      "THREAD_ID_IQ_RADAR": { "agentId": "iq-scout" },
-      "THREAD_ID_CONTENT_STUDIO": { "agentId": "iq-editor" },
-      "THREAD_ID_MONEY_HUB": { "agentId": "iq-x" },
-      "THREAD_ID_TIKTOK_LAB": { "agentId": "iq-social" }
-    }
-  }
-}
-```
+## Reference
 
-4. `iq-analyst` is not in the four default rooms; either add a fifth topic with `"agentId": "iq-analyst"` or reach it only via `iq-editor` (agent-to-agent).
-
-5. Restart the gateway: `openclaw gateway restart`
+- OpenClaw Telegram docs: [Forum topics & `topics.<id>.agentId`](https://docs.openclaw.ai/channels/telegram)
+- Obsidian headless sync + CLI: [Headless Sync](https://obsidian.md/help/sync/headless), [Obsidian CLI](https://obsidian.md/help/cli)

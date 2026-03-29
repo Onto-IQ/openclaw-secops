@@ -1,0 +1,14 @@
+{
+  "groups": {
+    "-100REPLACE_WITH_FORUM_GROUP_CHAT_ID": {
+      "groupPolicy": "open",
+      "requireMention": false,
+      "topics": {
+        "REPLACE_THREAD_ID_IQ_RADAR": { "agentId": "iq-scout" },
+        "REPLACE_THREAD_ID_CONTENT_STUDIO": { "agentId": "iq-editor" },
+        "REPLACE_THREAD_ID_MONEY_HUB": { "agentId": "iq-x" },
+        "REPLACE_THREAD_ID_TIKTOK_LAB": { "agentId": "iq-social" }
+      }
+    }
+  }
+}
