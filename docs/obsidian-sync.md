@@ -44,9 +44,9 @@
 | ดู remote ที่บัญชีมี | `ob sync-list-remote` | เลือก vault บนคลาวด์ที่จะผูก |
 | ดู local ที่เคยลิงก์ | `ob sync-list-local` | เช็กว่าโฟลเดอร์ไหนถูกผูกแล้ว |
 | (ทางเลือก) สร้าง remote ใหม่ | `ob sync-create-remote` | ถ้ายังไม่มีบนคลาวด์ |
-| **ผูกโฟลเดอร์กับ remote** | `ob sync-setup --vault /root/obsidian/Onto-IQ` | ทำครั้งเดียวต่อ vault |
-| ซิงก์ทันที | `ob sync --vault /root/obsidian/Onto-IQ` | ทดสอบว่าขึ้น/ลงไฟล์ได้ |
-| เช็กสถานะ | `ob sync-status --vault /root/obsidian/Onto-IQ` | แก้ปัญหาเมื่อค้าง |
+| **ผูกโฟลเดอร์กับ remote** | `ob sync-setup --vault "Onto-IQ" --path /root/obsidian/Onto-IQ` | `--vault` = **ชื่อหรือ ID บนคลาวด์** (จาก `sync-list-remote`) ไม่ใช่ path โฟลเดอร์ |
+| ซิงก์ทันที | `ob sync --path /root/obsidian/Onto-IQ` | `ob sync` ใช้ **`--path`** เท่านั้น ไม่มี `--vault` |
+| เช็กสถานะ | `ob sync-status --path /root/obsidian/Onto-IQ` | เช่นเดียวกับ `sync-config` / `sync-unlink` → ใช้ `--path` |
 | ตั้งค่าเพิ่ม | `ob sync-config` | ตามคู่มือทางการ |
 | ยกเลิกการลิงก์ | `ob sync-unlink` | เมื่อต้องการแยก vault กับ Sync |
 
@@ -75,7 +75,7 @@
 ```bash
 sudo cp deploy/ob-sync.service.example /etc/systemd/system/ob-sync.service
 sudo cp deploy/ob-sync.timer.example /etc/systemd/system/ob-sync.timer
-# แก้ไฟล์ .service: path ของ ob และ --vault ให้ตรงจริง
+# แก้ไฟล์ .service: path ของ ob และ `ob sync --path ...` ให้ตรงจริง
 sudo systemctl daemon-reload
 sudo systemctl enable --now ob-sync.timer
 sudo systemctl list-timers ob-sync.timer
@@ -94,8 +94,10 @@ sudo journalctl -u ob-sync.service -n 50 --no-pager
 
 | อาการ | ทำอย่างไร |
 |--------|-----------|
-| `ob: command not found` | ติดตั้ง CLI ตาม [Obsidian CLI](https://obsidian.md/help/cli) แล้วใช้ path เต็มใน `ExecStart` |
-| ซิงก์ไม่ขึ้น | `ob sync-status --vault ...` แล้วดูหน้า [Troubleshoot Obsidian Sync](https://obsidian.md/help/sync/troubleshoot) |
+| `ob: command not found` | ติดตั้ง `obsidian-headless` (npm) แล้วเพิ่ม `$(npm config get prefix)/bin` เข้า `PATH` หรือ symlink ไป `/usr/local/bin/ob` |
+| ซิงก์ไม่ขึ้น | `ob sync-status --path ...` แล้วดูหน้า [Troubleshoot Obsidian Sync](https://obsidian.md/help/sync/troubleshoot) |
+| `Vault "...path..." not found` ตอน `sync-setup` | ใส่ path ที่ `--path` และชื่อ remote ที่ `--vault` (สลับกันไม่ได้) |
+| `unknown option '--vault'` ตอน `ob sync` | ใช้ `ob sync --path /path/to/vault` |
 | permission denied | รัน `ob sync` ในฐานะ user ที่เป็นเจ้าของไฟล์ใน vault (`chown` ให้สอดคล้องกับ service `User=`) |
 
 ---
@@ -103,6 +105,6 @@ sudo journalctl -u ob-sync.service -n 50 --no-pager
 ## สรุปลำดับสั้นๆ
 
 1. ติดตั้ง `ob` → ยืนยันตัวตนตาม Headless Sync  
-2. `ob sync-setup --vault /root/obsidian/Onto-IQ`  
-3. `ob sync --vault /root/obsidian/Onto-IQ` จนได้ผล  
+2. `ob sync-setup --vault "Onto-IQ" --path /root/obsidian/Onto-IQ` (หรือ `--vault 52f44ec57dcddc82a6415641bf4d9030`)  
+3. `ob sync --path /root/obsidian/Onto-IQ` จนได้ผล  
 4. เปิด `ob-sync.timer` → ปิดซิงก์ซ้ำซ้อน (Syncthing ฯลฯ)
