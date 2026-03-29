@@ -18,6 +18,23 @@ Main agent สำหรับ:
 | Daily Log | `memory/YYYY-MM-DD.md` |
 | Long-term | `MEMORY.md` (ไฟล์นี้) |
 | สื่อสารกับพี่เอก | `Obsidian/05 Journal/Agent Memory/main/` |
+| งานข้าม agent / handoff | `vault/03 Spaces/Multi-Agent/` (รายละเอียดด้านล่าง) |
+
+### Cross-agent handoff (SSOT)
+
+งานข้าม agent และการส่งต่อ context **เขียนใน Onto-IQ เท่านั้น** — **ไม่ใช้** `/root/openclaw/agents/shared/` (เลิกใช้แล้ว)
+
+จาก workspace ใช้ symlink `vault/`:
+
+| ประเภท | Path |
+|--------|------|
+| Brief / context ร่วม | `vault/03 Spaces/Multi-Agent/shared/` |
+| Workflow log | `vault/03 Spaces/Multi-Agent/workflow/` |
+| Deliverable ราย agent (OpenClaw) | `vault/03 Spaces/Multi-Agent/openclaw/<agent-id>/` |
+
+**ชื่อไฟล์:** `<agent-id>-<type>-YYYY-MM-DD-<slug>.md` — ดู `vault/03 Spaces/Multi-Agent/README.md`
+
+**QMD:** ดัชนีผ่าน collection `obsidian` (ครอบทั้ง vault) — ไม่มี collection `shared-workspace` แยก
 
 ### กฎการเขียน
 
@@ -39,7 +56,7 @@ Main agent สำหรับ:
 | 4 | Always write `NO_FLUSH` if nothing meaningful happened in memory flush |
 | 5 | Never dump uncurated content directly to MEMORY.md — use daily logs first |
 | 6 | Always read today's memory at session start, don't just rely on `memory_search` |
-| 7 | Verify QMD paths include all agent memory folders after any config change |
+| 7 | Verify QMD `paths` ใน `openclaw.json` หลังเปลี่ยน config — handoff อยู่ที่ vault (`obsidian`) ไม่ใช้ `agents/shared` |
 
 ### Telegram & Communication Rules
 
@@ -101,20 +118,20 @@ Before session end or model switch, write HANDOVER section to `memory/YYYY-MM-DD
 Based on Reddit research on multi-agent systems.
 
 ### Architecture
-- **main** = Coordinator (sole writer to shared state)
-- **Specialist agents** = Workers (write to own isolated memory + Obsidian)
-- **Obsidian Agent Memory** = Blackboard (human-readable, shared)
-- **memory_search** = Semantic discovery mechanism
+- **main** = Coordinator
+- **Specialist agents** = Workers (`memory/` ราย agent + handoff ใน vault)
+- **`vault/03 Spaces/Multi-Agent/`** = SSOT สำหรับงานข้าม agent (`shared/`, `workflow/`, `openclaw/<id>/`)
+- **`05 Journal/Agent Memory/`** = บันทึกต่อมนุษย์ราย agent
+- **memory_search** = ค้นผ่าน QMD (รวม collection `obsidian`)
 
 ### Flow
 1. Workers produce output:
-   - `workspace/<agent>/memory/YYYY-MM-DD.md`
-   - `Obsidian/Agent Memory/<agent>/` (human-readable)
+   - `memory/YYYY-MM-DD.md` ใน workspace ตัวเอง
+   - งานข้าม agent → `vault/03 Spaces/Multi-Agent/shared/` หรือ `.../openclaw/<agent-id>/`
+   - สื่อสารกับพี่เอก → `vault/05 Journal/Agent Memory/<agent>/`
 2. Workers finish → notify coordinator
-3. Coordinator collects outputs:
-   - Reads all via `memory_search`
-   - Reads Obsidian (blackboard)
-4. Coordinator makes decisions → `main/MEMORY.md` (long-term)
+3. Coordinator รวบรวมผ่าน `memory_search` + อ่าน handoff ใน Multi-Agent
+4. ตัดสินใจระยะยาว → `main/MEMORY.md`
 
 ### Heartbeat Tasks
 - Review MEMORYs across agents

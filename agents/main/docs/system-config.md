@@ -23,7 +23,7 @@
 ## Memory System
 - **Backend**: QMD (Query Markdown Documents)
 - **Features**: BM25 + Vector + Re-ranking
-- **Collections**: workspace (shared), agent-private
+- **Collections**: `obsidian` (Onto-IQ vault รวม `03 Spaces/Multi-Agent/`), โฟลเดอร์ `memory/` ราย agent — ไม่มี `shared-workspace` แยก
 
 ## Created
 2026-03-12

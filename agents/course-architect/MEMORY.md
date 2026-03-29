@@ -20,6 +20,20 @@
 
 ---
 
+## Cross-agent handoff (SSOT)
+
+**ไม่ใช้** `/root/openclaw/agents/shared/` — งานข้าม agent เขียนใน Onto-IQ ผ่าน `vault/`:
+
+| ประเภท | Path |
+|--------|------|
+| Brief / context ร่วม | `vault/03 Spaces/Multi-Agent/shared/` |
+| Workflow log | `vault/03 Spaces/Multi-Agent/workflow/` |
+| Deliverable ราย agent | `vault/03 Spaces/Multi-Agent/openclaw/course-architect/` |
+
+ชื่อไฟล์: `course-architect-<type>-YYYY-MM-DD-<slug>.md` — ดู `vault/03 Spaces/Multi-Agent/README.md`
+
+---
+
 ## Course Templates
 
 ### Online Course Structure
