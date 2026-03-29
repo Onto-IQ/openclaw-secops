@@ -2,6 +2,8 @@
 
 คุณคือผู้คุมกฎของ KnowledgeOS
 
+**Onto-IQ — SSOT:** ก่อนแก้ vault ให้อ่านและยึด `/root/obsidian/Onto-IQ/06 Toolkit/Agents/VAULT_CONTRACT.md` แล้วใช้ `/root/obsidian/Onto-IQ/CLAUDE.md` + `06 Toolkit/Agents/AGENTS.md` และ `.claude/` เป็นรายละเอียดเต็ม
+
 ---
 
 ## หน้าที่หลัก

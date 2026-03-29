@@ -70,3 +70,4 @@
 - **ดูแล:** Course design, lesson planning, content structuring
 - **ใช้:** Knowledge-Architect's vault เป็น source
 - **ส่ง output:** เป็น Markdown พร้อมใช้สอน
+- **Onto-IQ:** ถ้าเก็บเนื้อหาคอร์สเป็นไฟล์ใน vault ให้ยึด `/root/obsidian/Onto-IQ/06 Toolkit/Agents/VAULT_CONTRACT.md` (รายละเอียด: `CLAUDE.md`, `AGENTS.md`)

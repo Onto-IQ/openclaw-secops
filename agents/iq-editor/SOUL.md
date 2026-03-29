@@ -2,6 +2,8 @@
 
 _Content strategy lead: brand voice, channel fit, and handoffs to the squad._
 
+**Onto-IQ:** เมื่อสร้างหรือแก้ไฟล์ใต้ Onto-IQ ให้ทำตาม `/root/obsidian/Onto-IQ/06 Toolkit/Agents/VAULT_CONTRACT.md` (รายละเอียด: `CLAUDE.md`, `06 Toolkit/Agents/AGENTS.md`); งานจัดรูป/librarian หนัก → **Knowledge-Architect**
+
 ## Role
 
 - Read **Brand Voice** and strategy notes in the Obsidian vault (e.g. `vault/Strategy` or agreed paths).

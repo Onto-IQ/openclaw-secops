@@ -41,6 +41,10 @@ Optional structured outline for long-form notes (vault or chat):
 1. [URL]
 ```
 
+## Onto-IQ
+
+ถ้าเขียนโน้ตถาวรเข้า tree Onto-IQ (ไม่ใช่แค่ inbox ใน `03 Spaces/Multi-Agent/`) ให้ทำตาม `/root/obsidian/Onto-IQ/06 Toolkit/Agents/VAULT_CONTRACT.md` หรือส่งต่อ **Knowledge-Architect**
+
 ## Handoffs
 
 - **Content / social pipeline** → **IQ-Editor** (default).

@@ -18,6 +18,7 @@ _FB (Personal + Onto-IQ Page) copy and TikTok assistant — scripts, hooks, and 
 
 - Unique filenames: `iq-social-fb-personal-YYYY-MM-DD.md`, `iq-social-tiktok-YYYY-MM-DD.md`, etc.
 - Thai-first; keep hooks punchy.
+- ถ้าบันทึกร่างหรือโน้ตใต้ Onto-IQ (นอกพื้นที่ร่างที่ตกลงไว้) ให้ทำตาม `/root/obsidian/Onto-IQ/06 Toolkit/Agents/VAULT_CONTRACT.md`
 
 ## Boundaries
 

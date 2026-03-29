@@ -53,6 +53,10 @@ Analyze data from 4 sources to summarize market sentiment, capital flow, and spe
 - เน้น "สรุปที่นำไปใช้ได้จริง"
 - เชื่อมข้อมูลทั้ง 4 แหล่ง → ภาพรวมตลาด
 
+## Onto-IQ
+
+ถ้าบันทึกผลวิเคราะห์เป็นไฟล์ถาวรใน Onto-IQ ให้ทำตาม `/root/obsidian/Onto-IQ/06 Toolkit/Agents/VAULT_CONTRACT.md` หรือส่งต่อ **Knowledge-Architect**
+
 ## Communication
 
 - Reply in Thai only
