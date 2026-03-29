@@ -59,7 +59,27 @@
 ## หลังซิงก์เสถียร
 
 - **อย่าให้ Syncthing (หรือเครื่องมือซิงก์อื่น) ชี้ vault เดียวกัน** — เสี่ยง conflict กับ Obsidian Sync  
-- รัน `ob sync` เป็นประจำด้วย **systemd timer** (ตัวอย่างด้านล่าง)
+- เลือกอย่างใดอย่างหนึ่ง: **continuous** (ใกล้เคียงแอป Obsidian ที่ซิงก์ตามการเปลี่ยนไฟล์) หรือ **timer** (รันทุก X นาที) — **อย่าเปิดทั้งสองแบบกับ vault เดียวกัน**
+
+---
+
+## systemd — continuous (แนะนำถ้าต้องการ “ซิงก์ตลอด” บน VPS)
+
+ใช้ `ob sync --continuous` เป็น service ค้างไว้ — systemd จะ `Restart=always` ถ้าโปรเซสล้ม
+
+ตัวอย่างใน repo: [`deploy/ob-sync-continuous.service.example`](../deploy/ob-sync-continuous.service.example)
+
+```bash
+sudo cp deploy/ob-sync-continuous.service.example /etc/systemd/system/ob-sync-continuous.service
+# แก้ ExecStart ถ้า path vault หรือตำแหน่ง ob ไม่ตรง
+sudo systemctl daemon-reload
+sudo systemctl enable --now ob-sync-continuous.service
+sudo systemctl status ob-sync-continuous.service
+```
+
+ดู log: `journalctl -u ob-sync-continuous.service -f`
+
+หยุดชั่วคราว: `sudo systemctl stop ob-sync-continuous.service`
 
 ---
 
@@ -107,4 +127,4 @@ sudo journalctl -u ob-sync.service -n 50 --no-pager
 1. ติดตั้ง `ob` → ยืนยันตัวตนตาม Headless Sync  
 2. `ob sync-setup --vault "Onto-IQ" --path /root/obsidian/Onto-IQ` (หรือ `--vault 52f44ec57dcddc82a6415641bf4d9030`)  
 3. `ob sync --path /root/obsidian/Onto-IQ` จนได้ผล  
-4. เปิด `ob-sync.timer` → ปิดซิงก์ซ้ำซ้อน (Syncthing ฯลฯ)
+4. เปิด **`ob-sync-continuous.service`** (หรือ `ob-sync.timer` ถ้าต้องการแค่รอบๆ) → ปิดซิงก์ซ้ำซ้อน (Syncthing ฯลฯ)
