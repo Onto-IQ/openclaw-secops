@@ -5,8 +5,8 @@
 echo "=== Multi-Agent Health Check: $(date) ==="
 
 # 1. Check MEMORY.md exists for all agents
-for agent in main knowledge-architect finance x-affiliate course-architect research-agent market-news-agent market-pulse-agent; do
-    MEMORY_FILE="/root/.openclaw/workspace/$agent/MEMORY.md"
+for agent in main knowledge-architect finance iq-x course-architect iq-scout iq-analyst; do
+    MEMORY_FILE="/root/openclaw/agents/$agent/MEMORY.md"
     if [ -f "$MEMORY_FILE" ]; then
         echo "✅ $agent: MEMORY.md exists"
     else
