@@ -9,3 +9,19 @@
 
 # Large / separate project — track only OpenClaw agent persona files at finance root if needed
 agents/finance/ibot/
+
+# Secrets and local state (do not version)
+**/api-keys.json
+**/auth-profiles.json
+**/shopee-affiliate.json
+**/twitterapi-config.json
+**/mcporter.json
+**/x-auth.json
+**/*.db
+**/sessions/*.jsonl
+**/sessions/sessions.json
+**/qmd/xdg-cache/
+**/xdg-cache/
+agents/**/fastapi.pid
+agents/**/ibot.pid
+agents/**/package-lock.json
