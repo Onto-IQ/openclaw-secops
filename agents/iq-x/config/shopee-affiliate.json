@@ -1,0 +1,23 @@
+{
+  "shopee_affiliate": {
+    "status": "approved",
+    "registered_date": "2026-03-19",
+    "approved_date": "2026-03-20",
+    "affiliate_id": "15354570403",
+    "dashboard_url": "https://shopee.co.th/affiliate",
+    "notes": [
+      "✅ Approved and ready to use",
+      "Affiliate ID: 15354570403",
+      "สามารถสร้าง affiliate links ได้แล้ว"
+    ],
+    "withdrawal": {
+      "minimum": 500,
+      "currency": "THB"
+    },
+    "next_steps": [
+      "สร้าง affiliate links สำหรับ products",
+      "อัปเดต product list ใน Vault",
+      "โพสต์ quote แรก"
+    ]
+  }
+}

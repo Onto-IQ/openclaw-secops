@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "xpoz": {
+      "baseUrl": "https://mcp.xpoz.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer K3B9Mc0lz5jBdn9Andia3tbycns7BmazlNJlv5RilG9mgUdKZaNW1RmVt276GgsdRCQ7klI"
+      }
+    }
+  },
+  "imports": []
+}

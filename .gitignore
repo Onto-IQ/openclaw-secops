@@ -1,0 +1,11 @@
+.DS_Store
+*.tmp
+*.swp
+*~
+.sync-conflict-*
+.env
+.env.*
+!.env.example
+
+# Large / separate project — track only OpenClaw agent persona files at finance root if needed
+agents/finance/ibot/

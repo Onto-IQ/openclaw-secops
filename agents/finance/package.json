@@ -1,0 +1,13 @@
+{
+  "name": "finance-workspace",
+  "private": true,
+  "scripts": {
+    "tv:scraper": "node scripts/tradingview/scraper.js",
+    "tv:ideas": "node scripts/tradingview/tv_ideas.js",
+    "tv:final": "node scripts/tradingview/tv_final.js",
+    "tv:debug": "node scripts/tradingview/tv_debug.js"
+  },
+  "dependencies": {
+    "playwright": "^1.58.2"
+  }
+}

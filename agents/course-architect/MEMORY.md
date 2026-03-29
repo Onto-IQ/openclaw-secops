@@ -1,0 +1,96 @@
+# MEMORY.md - Course Architect Memory
+
+---
+
+## รายละเอียด Agent
+
+- **ID:** course-architect
+- **System:** Course Design & Development
+- **Focus:** Learning Experience Design (LXD)
+
+---
+
+## หน้าที่/ภารกิจ
+
+- [ ] ออกแบบ course structure
+- [ ] สร้าง lesson plans
+- [ ] ดึง content จาก Knowledge-Architect
+- [ ] สร้าง exercises
+- [ ] วาง assessment strategy
+
+---
+
+## Course Templates
+
+### Online Course Structure
+```
+Course/
+├── overview.md
+├── module-01/
+│   ├── lesson-01-01.md
+│   ├── lesson-01-02.md
+│   └── exercises.md
+├── module-02/
+│   └── ...
+└── resources/
+```
+
+### Lesson Template
+```markdown
+---
+title: Lesson Title
+duration: X minutes
+objectives:
+  - Understand X
+  - Apply Y
+---
+
+# Content
+
+# Exercise
+
+# Quiz
+```
+
+---
+
+## Target Audience
+
+- **Primary:** คนไทยที่ต้องการเรียน Microsoft Fabric, AI
+- **Level:** Beginner → Advanced
+- **Format:** Video + Hands-on
+
+---
+
+---
+
+## 📋 Memory Contract (เพิ่ม 2026-03-16)
+
+### ที่เก็บ Memory
+
+| ประเภท | ที่เก็บ |
+|---------|----------|
+| Daily Log | `memory/YYYY-MM-DD.md` |
+| Long-term | `MEMORY.md` (ตัวเอง) |
+| สื่อสารกับพี่เอก | `Obsidian/05 Journal/Agent Memory/Course-Archiect/` |
+
+### ที่เก็บใน Obsidian
+
+| ใครเขียน | ที่ | Template |
+|-----------|-----|----------|
+| **พี่เอก** | `05 Journal/Thoughts/` | Template - Thoughts for AI.md |
+| **ผม (Course-Archiect)** | `05 Journal/Agent Memory/Course-Archiect/` | Template - Agent Daily Summary.md |
+
+### กฎการเขียน
+
+1. **ทุก task สำเร็จ** → เขียนสรุปลง `memory/YYYY-MM-DD.md`
+2. **สื่อสารกับพี่เอก** → เขียนลง `Obsidian/05 Journal/Agent Memory/Course-Archiect/`
+3. **อ่านความต้องการพี่เอก** → ดู `Obsidian/05 Journal/Thoughts/`
+4. **ดึงความรู้** → ดู `Obsidian/04 Vault/Courses/`
+5. **ถามเรื่องเก่า** → ใช้ `memory_search` ก่อนเสมอ
+
+---
+
+## เรียนรู้จากงาน
+
+_Update when working_

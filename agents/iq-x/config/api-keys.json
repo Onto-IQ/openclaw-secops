@@ -1,0 +1,22 @@
+{
+  "twitterapi_io": {
+    "api_key": "new1_6a35b7e035724179b58402d268a3ea36",
+    "endpoint": "https://api.twitterapi.io",
+    "pricing": "$0.15/1K tweets",
+    "status": "active",
+    "notes": "Primary tool for viral post hunting - has queryType=Top for engagement sort"
+  },
+  "xpoz": {
+    "api_key": "K3B9Mc0lz5jBdn9Andia3tbycns7BmazlNJlv5RilG9mgUdKZaNW1RmVt276GgsdRCQ7klI",
+    "endpoint": "https://mcp.xpoz.ai/mcp",
+    "pricing": "Free 100K/month",
+    "status": "active",
+    "notes": "Backup tool - MCP server via mcporter"
+  },
+  "openclaw": {
+    "telegram": "active",
+    "cron": "available",
+    "agent": "x-affiliate",
+    "model": "GLM-5"
+  }
+}
