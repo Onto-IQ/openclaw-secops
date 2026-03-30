@@ -1,0 +1,16 @@
+{
+  "groups": {
+    "-100REPLACE_TRAINING_GROUP_ID": {
+      "groupPolicy": "allowlist",
+      "requireMention": false,
+      "allowFrom": ["REPLACE_TRAINER_USER_ID"],
+      "topics": {
+        "1": { "agentId": "rt-lead" },
+        "101": { "agentId": "rt-recon" },
+        "102": { "agentId": "rt-webops" },
+        "103": { "agentId": "rt-access" },
+        "104": { "agentId": "rt-debrief" }
+      }
+    }
+  }
+}

@@ -26,3 +26,7 @@ agents/iq-x/agent/
 agents/**/fastapi.pid
 agents/**/ibot.pid
 agents/**/package-lock.json
+
+# Red Team training — local secrets (ตัวอย่างอยู่ที่ *.example เท่านั้น)
+config-snippets/rt-training.env
+config-snippets/openclaw.rt-training.generated.json
